@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410">
+  <rect width="960" height="410" fill="#FFFFFF"/>
+  <!-- Title -->
+  <rect x="20" y="18" width="920" height="46" fill="#141414"/>
+  <text x="40" y="48" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" font-weight="800" fill="#FFD200">rustc 건전성 버그 평균 수명주기(Table 8)와 검증 오라클 탐지 한계(Section 6)</text>
+
+  <!-- Top Section: Lifecycle Timeline -->
+  <rect x="24" y="80" width="912" height="148" rx="6" fill="#FFFDF4" stroke="#141414" stroke-width="2"/>
+  <text x="44" y="108" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#141414">1. 평균 수명주기 (단위: 일, 30건 중 7건은 언어 기능 안정화와 동시에 도입)</text>
+
+  <!-- Timeline proportional segments: 866 + 1291 + 324 = 2481 days -> total bar width 840px -->
+  <!-- 866 -> 293px, 1291 -> 437px, 324 -> 110px -->
+  <rect x="52" y="128" width="293" height="42" fill="#E6E2D6" stroke="#141414" stroke-width="1.5"/>
+  <text x="198" y="154" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#141414">평균 866일 (테스트 가능 ~ 도입)</text>
+
+  <rect x="345" y="128" width="437" height="42" fill="#B8332A" stroke="#141414" stroke-width="1.5"/>
+  <text x="563" y="154" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="800" fill="#FFFFFF">평균 1,291일 잠복 (도입 ~ 발견, 최대 3,552일)</text>
+
+  <rect x="782" y="128" width="110" height="42" fill="#226646" stroke="#141414" stroke-width="1.5"/>
+  <text x="837" y="154" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">평균 324일</text>
+
+  <text x="52" y="194" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#4A4A4A">중앙값 855일, 최대 2,813일</text>
+  <text x="345" y="194" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#B8332A">중앙값 1,079일, 최소 1일 (약 3.5년 잠복)</text>
+  <text x="748" y="194" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#226646">수정 18건 기준 (중앙값 345일)</text>
+  <text x="52" y="216" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#555555">최소 2일, 최대 855일 소요. 30건 중 12건은 rustc 1.93.0 시점에 아직 미수정 상태다.</text>
+
+  <!-- Bottom Section: Oracle Comparison -->
+  <rect x="24" y="244" width="912" height="148" rx="6" fill="#F8F8F8" stroke="#141414" stroke-width="2"/>
+  <text x="44" y="272" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15.5" font-weight="800" fill="#141414">2. 검증 오라클 평가 결과 (arXiv:2608.28713v1 Section 6)</text>
+
+  <!-- Card 1: ASan & Miri -->
+  <rect x="44" y="288" width="276" height="88" rx="4" fill="#FFFFFF" stroke="#226646" stroke-width="2"/>
+  <text x="60" y="312" font-family="'SF Mono',Menlo,monospace" font-size="14" font-weight="800" fill="#226646">ASan &amp; Miri</text>
+  <text x="60" y="336" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">메모리 버그 11건 중 11건 탐지</text>
+  <text x="60" y="359" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#B8332A">UB 없는 나머지 19건은 모두 미탐지</text>
+
+  <!-- Card 2: Chalk -->
+  <rect x="342" y="288" width="276" height="88" rx="4" fill="#FFFFFF" stroke="#B88900" stroke-width="2"/>
+  <text x="358" y="312" font-family="'SF Mono',Menlo,monospace" font-size="14" font-weight="800" fill="#8A6500">Chalk 0.104.0 (트레이트 7건)</text>
+  <text x="358" y="336" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">정당 거부 2건 / 잘못 허용 2건</text>
+  <text x="358" y="359" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#4A4A4A">다른 이유 1, 크래시 1, 표현 불가 1</text>
+
+  <!-- Card 3: a-mir-formality -->
+  <rect x="640" y="288" width="276" height="88" rx="4" fill="#FFFFFF" stroke="#2C4A6B" stroke-width="2"/>
+  <text x="656" y="312" font-family="'SF Mono',Menlo,monospace" font-size="14" font-weight="800" fill="#2C4A6B">a-mir-formality (ab4f18e)</text>
+  <text x="656" y="336" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">30건 중 5건만 모델로 표현 가능</text>
+  <text x="656" y="359" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#4A4A4A">정당 거부 3건, 잘못 허용 2건</text>
+</svg>

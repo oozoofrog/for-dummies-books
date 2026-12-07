@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2400" width="1600" height="2400">
+  <!-- Iconic For Dummies Yellow Canvas -->
+  <rect width="1600" height="2400" fill="#FFD200"/>
+
+  <!-- Bold Black Header Band -->
+  <rect x="0" y="0" width="1600" height="860" fill="#141414"/>
+  <!-- Diagonal Accent Cut -->
+  <polygon points="0,860 1600,760 1600,880 0,980" fill="#FFD200"/>
+  <polygon points="0,842 1600,742 1600,764 0,864" fill="#FFFFFF"/>
+
+  <!-- Top Series Tag -->
+  <rect x="110" y="96" width="540" height="58" fill="#FFD200"/>
+  <text x="140" y="137" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="800" fill="#141414" letter-spacing="2">SYSTEMS SAFETY HANDBOOK</text>
+  <text x="1490" y="137" text-anchor="end" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="700" fill="#FFD200">2026 EDITION</text>
+
+  <!-- Main Title -->
+  <text x="110" y="365" font-family="'Helvetica Neue','Apple SD Gothic Neo',sans-serif" font-size="192" font-weight="900" fill="#FFFFFF" letter-spacing="-5">C to Rust</text>
+
+  <!-- Classic Tilted FOR DUMMIES Emblem -->
+  <g transform="translate(110, 440) rotate(-2.5)">
+    <rect x="0" y="0" width="760" height="170" fill="#FFD200"/>
+    <rect x="12" y="12" width="736" height="146" fill="none" stroke="#141414" stroke-width="6"/>
+    <text x="380" y="114" text-anchor="middle" font-family="'Helvetica Neue','Arial Black',sans-serif" font-size="88" font-weight="900" fill="#141414" letter-spacing="3">FOR DUMMIES</text>
+  </g>
+
+  <!-- Subtitle on Yellow Field -->
+  <text x="110" y="1065" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="60" font-weight="900" fill="#141414">문법 직역의 함정부터</text>
+  <text x="110" y="1148" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="60" font-weight="900" fill="#141414">16단계 정적 분석과 rustc 결함 30건까지</text>
+  <rect x="110" y="1192" width="320" height="12" fill="#141414"/>
+
+  <!-- Feature Checklist Panel (Classic Dummies Bullets) -->
+  <g transform="translate(110, 1265)">
+    <rect x="0" y="0" width="1380" height="720" fill="#FFFDF4" stroke="#141414" stroke-width="8"/>
+    <rect x="0" y="0" width="1380" height="82" fill="#141414"/>
+    <text x="44" y="54" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="36" font-weight="800" fill="#FFD200">이 책에서 단번에 정리하는 핵심 질문 4가지</text>
+
+    <!-- Bullet 1 -->
+    <rect x="44" y="130" width="52" height="52" fill="#FFD200" stroke="#141414" stroke-width="4"/>
+    <text x="70" y="168" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="900" fill="#141414">01</text>
+    <text x="122" y="154" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="800" fill="#141414">왜 c2rust 직역만으로는 메모리 안전을 얻지 못하는가</text>
+    <text x="122" y="196" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="27" fill="#4A4A4A">PROCTOR 16단계 정적 분석 파이프라인의 구조를 처음부터 풀어 본다</text>
+
+    <!-- Bullet 2 -->
+    <rect x="44" y="264" width="52" height="52" fill="#FFD200" stroke="#141414" stroke-width="4"/>
+    <text x="70" y="302" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="900" fill="#141414">02</text>
+    <text x="122" y="288" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="800" fill="#141414">C의 출력 매개변수와 공용체는 어떤 안전한 타입으로 바뀌는가</text>
+    <text x="122" y="330" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="27" fill="#4A4A4A">MIR 추상 해석, Urcrat, Andersen 포인터 분석과 bytemuck 분류</text>
+
+    <!-- Bullet 3 -->
+    <rect x="44" y="398" width="52" height="52" fill="#B8332A" stroke="#141414" stroke-width="4"/>
+    <text x="70" y="436" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="900" fill="#FFFFFF">03</text>
+    <text x="122" y="422" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="800" fill="#141414">unsafe를 다 지워도 rustc 결함 30건은 왜 평균 1,291일 숨어 있었는가</text>
+    <text x="122" y="464" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="27" fill="#4A4A4A">수명 검사 누락, 연관 타입, implied bounds와 dyn 트레이트 객체의 함정</text>
+
+    <!-- Bullet 4 -->
+    <rect x="44" y="532" width="52" height="52" fill="#141414" stroke="#141414" stroke-width="4"/>
+    <text x="70" y="570" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="30" font-weight="900" fill="#FFD200">04</text>
+    <text x="122" y="556" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="800" fill="#141414">Swift와 iOS 코드베이스에서 오늘 바로 지킬 실전 수칙 10가지</text>
+    <text x="122" y="598" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="27" fill="#4A4A4A">C 브리지 래퍼 경계, ASan 회귀 테스트, 제네릭 부정 테스트 기준</text>
+  </g>
+
+  <!-- Footer Author Band -->
+  <rect x="0" y="2110" width="1600" height="290" fill="#141414"/>
+  <rect x="110" y="2165" width="1380" height="4" fill="#FFD200"/>
+  <text x="110" y="2248" font-family="'Apple SD Gothic Neo','Helvetica Neue',sans-serif" font-size="56" font-weight="900" fill="#FFFFFF">oozoofrog</text>
+  <text x="110" y="2314" font-family="'SF Mono',Menlo,monospace" font-size="28" fill="#FFD200">KAIST · UNIST 2026 RESEARCH DIGEST  |  RUST &amp; SWIFT PERSPECTIVE</text>
+  <text x="1490" y="2248" text-anchor="end" font-family="'SF Mono',Menlo,monospace" font-size="32" font-weight="700" fill="#FFD200">4 PARTS + PART OF TENS</text>
+</svg>
