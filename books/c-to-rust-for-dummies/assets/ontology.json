@@ -1,0 +1,178 @@
+{
+  "version": "1.1",
+  "title": "C to Rust For Dummies Concept Ontology",
+  "layers": [
+    { "id": "c_idiom", "order": 1, "label": "C 위험 관용구" },
+    { "id": "math", "order": 2, "label": "수학적 토대" },
+    { "id": "tool_compiler", "order": 3, "label": "도구와 컴파일러" },
+    { "id": "defense", "order": 4, "label": "실무 방어 수칙" }
+  ],
+  "nodes": [
+    {
+      "id": "c-outparam",
+      "layer": "c_idiom",
+      "label": "출력 매개변수",
+      "shortMeta": "int *out, 널과 미초기화 위험",
+      "summary": "호출자가 넘긴 포인터 인자에 결과를 기록하는 C 패턴. 널 포인터 전달과 미초기화 읽기 위험이 따른다.",
+      "evidenceLevel": "source_and_metadata",
+      "sources": ["ACM TOSEM 2026", "kaist-plrg/nopcrat"]
+    },
+    {
+      "id": "c-tagged-union",
+      "layer": "c_idiom",
+      "label": "태그 있는 공용체",
+      "shortMeta": "tag + union 변형 오독",
+      "summary": "별도 태그 필드로 활성 변형을 표시하는 C 공용체. 태그 불일치 시 비활성 필드 오독이 발생한다.",
+      "evidenceLevel": "metadata",
+      "sources": ["ASE 2024 Urcrat"]
+    },
+    {
+      "id": "c-type-punning",
+      "layer": "c_idiom",
+      "label": "타입 펀닝 공용체",
+      "shortMeta": "교차 필드 비트 재해석",
+      "summary": "한 필드에 쓴 메모리를 다른 필드로 읽어 비트 패턴을 재해석하는 C 공용체.",
+      "evidenceLevel": "source_and_metadata",
+      "sources": ["IEEE S&P 2026", "Yale-PROCTOR/crat union_replacer/src/punning"]
+    },
+    {
+      "id": "c-raw-unsafe",
+      "layer": "c_idiom",
+      "label": "직역 unsafe와 운영 이탈",
+      "shortMeta": "c2rust 직역과 조용한 이탈",
+      "summary": "c2rust 문법 직역 직후 남는 unsafe 블록과 LLM 포팅 시 통합 테스트 밖에서 생기는 조용한 운영 이탈.",
+      "evidenceLevel": "source_and_generalized_practice",
+      "sources": ["HelloDD 2026-11-30", "Yale-PROCTOR/proctor", "Chapter 2 Sidebar"]
+    },
+    {
+      "id": "math-abstract-interp",
+      "layer": "math",
+      "label": "추상 해석과 격자",
+      "shortMeta": "must(교집합), may(합집합), 고정점",
+      "summary": "유한 높이 완비 격자 위 단조 전이 함수의 고정점 계산(Knaster-Tarski 존재성 + 반복 수렴)으로 must와 may를 판별한다.",
+      "evidenceLevel": "standard_pl_theory_from_code",
+      "sources": ["kaist-plrg/nopcrat outparam_replacer"]
+    },
+    {
+      "id": "math-adt",
+      "layer": "math",
+      "label": "대수적 데이터 타입",
+      "shortMeta": "곱 타입(튜플), 합 타입(enum)",
+      "summary": "곱 타입(튜플, 구조체)과 합 타입(Option, Result, enum)으로 안전한 반환값과 변형을 표현한다.",
+      "evidenceLevel": "standard_pl_theory_from_code",
+      "sources": ["ACM TOSEM 2026", "ASE 2024 Urcrat"]
+    },
+    {
+      "id": "math-set-cfg",
+      "layer": "math",
+      "label": "집합 제약과 역방향 CFG",
+      "shortMeta": "Andersen 추이 폐포, reaching_writes",
+      "summary": "Andersen 포함 기반 포인터 분석(대입과 역참조 제약의 추이 폐포)과 역방향 제어흐름 그래프 도달 쓰기 분석.",
+      "evidenceLevel": "standard_pl_theory_from_code",
+      "sources": ["Yale-PROCTOR/crat points_to::andersen", "reverse_cfg::analyze_reaching_writes"]
+    },
+    {
+      "id": "math-type-logic",
+      "layer": "math",
+      "label": "타입 이론과 형식 논리",
+      "shortMeta": "건전성, 변성, 고차 다형성, 술어 논리",
+      "summary": "arXiv:2608.28713v1이 다룬 건전성, RFC 1214 추론 규칙, FLS 함수 변성, 고차 다형성, Chalk 술어 논리, 기존 형식화(Jung 2017, Wagner 2025, Milewski 2015)의 사각지대 및 표준 PL 배경.",
+      "evidenceLevel": "full_paper_and_standard_pl_theory",
+      "sources": ["arXiv:2608.28713v1 Sections 3, 5, 6"]
+    },
+    {
+      "id": "tool-proctor",
+      "layer": "tool_compiler",
+      "label": "PROCTOR와 nopcrat",
+      "shortMeta": "crat 12크레이트, 16패스, JSON 계약",
+      "summary": "rustc_private 기반 12크레이트 16패스 정적 분석 파이프라인과 선택적 LLM 추상화 복구 JSON 계약.",
+      "evidenceLevel": "source_verified",
+      "sources": ["Yale-PROCTOR/proctor", "Yale-PROCTOR/crat", "proctor-sp-dockerfile", "kaist-plrg/nopcrat"]
+    },
+    {
+      "id": "tool-union",
+      "layer": "tool_compiler",
+      "label": "Urcrat과 union_replacer",
+      "shortMeta": "enum 변환, bytemuck 4등급",
+      "summary": "태그 공용체는 Rust enum으로, 타입 펀닝 공용체는 #[repr(C, align(...))] 바이트 배열 구조체와 bytemuck 접근자(NoUninit mut만 unsafe)로 변환.",
+      "evidenceLevel": "source_and_metadata",
+      "sources": ["ASE 2024 Urcrat", "Yale-PROCTOR/crat union_replacer/src/punning"]
+    },
+    {
+      "id": "tool-rustc",
+      "layer": "tool_compiler",
+      "label": "rustc 타입 검사기",
+      "shortMeta": "결함 30건, 메모리 11건, 평균 1,291일",
+      "summary": "2022~2025년 Safe Rust 건전성 버그 30건(메모리 11건, 평균 1,291일 잠복). implied bounds 7/7과 dyn 6/6 전원 메모리 버그.",
+      "evidenceLevel": "full_paper_verified",
+      "sources": ["arXiv:2608.28713v1 Tables 5-8"]
+    },
+    {
+      "id": "tool-oracles",
+      "layer": "tool_compiler",
+      "label": "검증 오라클 3종",
+      "shortMeta": "ASan/Miri 11/30, Chalk 2/7, formality 3/30",
+      "summary": "ASan과 Miri는 메모리 11/11 탐지 및 19건 미탐지. Chalk 0.104.0은 트레이트 2/7 정당 거부. a-mir-formality는 5/30만 표현(3건 거부, 2건 잘못 허용).",
+      "evidenceLevel": "full_paper_verified",
+      "sources": ["arXiv:2608.28713v1 Section 6.1"]
+    },
+    {
+      "id": "def-ffi-adt",
+      "layer": "defense",
+      "label": "FFI 래퍼와 ADT 경계",
+      "shortMeta": "수칙 1, 4, 6 / Option, Result, enum",
+      "summary": "C 출력 매개변수와 태그 공용체를 래퍼 경계 안에서 Option, Result, enum으로 닫고 직역 완료를 안전으로 간주하지 않는다.",
+      "evidenceLevel": "normative_rule",
+      "sources": ["Chapter 7 Rules 1, 4, 6"]
+    },
+    {
+      "id": "def-bytemuck",
+      "layer": "defense",
+      "label": "바이트 버퍼 격리",
+      "shortMeta": "수칙 2, 3 / repr(C) + bytemuck",
+      "summary": "타입 펀닝을 고정 크기 바이트 배열 구조체 뒤에 격리하고 NoUninit 가변 참조 등 위험 경로만 unsafe로 명시한다.",
+      "evidenceLevel": "normative_rule",
+      "sources": ["Chapter 7 Rules 2, 3"]
+    },
+    {
+      "id": "def-generics-neg",
+      "layer": "defense",
+      "label": "제네릭 억제와 부정 테스트",
+      "shortMeta": "수칙 7, 8 / 중첩 억제, 툴체인 점검",
+      "summary": "associated type, implied bounds, dyn 중첩을 줄이고 컴파일 실패 부정 테스트와 rustc 릴리스 건전성 수정 이력을 점검한다.",
+      "evidenceLevel": "normative_rule",
+      "sources": ["Chapter 7 Rules 7, 8"]
+    },
+    {
+      "id": "def-runtime-stress",
+      "layer": "defense",
+      "label": "동적 검증과 운영 스트레스",
+      "shortMeta": "수칙 5, 9, 10 / ASan, Miri, OS 스트레스",
+      "summary": "unsafe 제거 후에도 ASan과 Miri CI를 유지하고, LLM 결과 동등성 대조와 타깃 OS 및 동시성 백프레셔 스트레스 테스트를 통과한다.",
+      "evidenceLevel": "normative_rule",
+      "sources": ["Chapter 7 Rules 5, 9, 10"]
+    }
+  ],
+  "edges": [
+    { "from": "c-outparam", "to": "math-abstract-interp", "category": "flow", "relation": "analyzed_by", "label": "MIR must/may 추상 해석" },
+    { "from": "c-outparam", "to": "math-adt", "category": "flow", "relation": "maps_to", "label": "튜플, Option, Result 목표" },
+    { "from": "c-tagged-union", "to": "math-adt", "category": "flow", "relation": "maps_to", "label": "합 타입 enum 목표" },
+    { "from": "c-type-punning", "to": "math-set-cfg", "category": "flow", "relation": "analyzed_by", "label": "Andersen과 역방향 CFG 분석" },
+    { "from": "c-raw-unsafe", "to": "tool-proctor", "category": "flow", "relation": "refined_by", "label": "16단계 정적 분석 정화" },
+    { "from": "math-abstract-interp", "to": "tool-proctor", "category": "flow", "relation": "grounds", "label": "outparam_replacer 구현 토대" },
+    { "from": "math-adt", "to": "tool-proctor", "category": "flow", "relation": "grounds", "label": "nopcrat 반환 타입 토대" },
+    { "from": "math-adt", "to": "tool-union", "category": "flow", "relation": "grounds", "label": "Urcrat enum 변환 토대" },
+    { "from": "math-set-cfg", "to": "tool-union", "category": "flow", "relation": "grounds", "label": "punning 분석과 bytemuck 분류" },
+    { "from": "math-type-logic", "to": "tool-oracles", "category": "flow", "relation": "grounds", "label": "Chalk 술어 논리와 형식 모델 근거" },
+    { "from": "tool-proctor", "to": "tool-rustc", "category": "flow", "relation": "relies_on", "label": "복원된 Safe Rust가 rustc에 의존" },
+    { "from": "tool-union", "to": "tool-rustc", "category": "flow", "relation": "relies_on", "label": "변환된 안전한 타입이 rustc에 의존" },
+    { "from": "math-type-logic", "to": "tool-rustc", "category": "gap", "relation": "exposes_gap", "label": "수명과 트레이트 교차 사각지대 30건" },
+    { "from": "tool-rustc", "to": "tool-oracles", "category": "eval", "relation": "evaluated_by", "label": "ASan/Miri 11/30, Chalk 2/7, formality 3/30" },
+    { "from": "tool-proctor", "to": "def-ffi-adt", "category": "defense", "relation": "informs", "label": "FFI 경계와 직역 한계 수칙" },
+    { "from": "tool-union", "to": "def-ffi-adt", "category": "defense", "relation": "informs", "label": "태그 공용체 enum 변환 수칙 6" },
+    { "from": "tool-union", "to": "def-bytemuck", "category": "defense", "relation": "informs", "label": "바이트 버퍼와 NoUninit 격리" },
+    { "from": "tool-rustc", "to": "def-generics-neg", "category": "defense", "relation": "mitigated_by", "label": "제네릭 중첩 억제와 부정 테스트" },
+    { "from": "tool-rustc", "to": "def-runtime-stress", "category": "defense", "relation": "mitigated_by", "label": "메모리 버그 11건 CI ASan/Miri 방어" },
+    { "from": "c-raw-unsafe", "to": "def-runtime-stress", "category": "defense", "relation": "mitigated_by", "label": "조용한 이탈과 OS 차이를 수칙 9, 10으로 방어" }
+  ]
+}

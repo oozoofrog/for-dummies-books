@@ -50,6 +50,7 @@ pandoc \
   "$ROOT_DIR/chapters/03-part3-rustc-soundness.md" \
   "$ROOT_DIR/chapters/04-part4-part-of-tens.md" \
   "$ROOT_DIR/chapters/05-appendix-limits-and-sources.md" \
+  "$ROOT_DIR/chapters/06-appendix-b-math-and-ontology.md" \
   --from=markdown+pipe_tables+fenced_code_blocks+backtick_code_blocks+fenced_divs+footnotes+implicit_figures \
   --to=epub3 \
   --lua-filter="$ROOT_DIR/scripts/dummies-layout.lua" \

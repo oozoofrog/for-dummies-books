@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#161616"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A6261E"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6E4A"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2C4A6B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="710" fill="#FCFAF4"/>
+
+  <!-- Header Bar -->
+  <rect x="20" y="16" width="1080" height="48" fill="#141414"/>
+  <text x="38" y="47" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" font-weight="900" fill="#FFD200">C to Rust 개념 온톨로지 지도 (4개 계층, 16개 노드, 20개 의미 관계)</text>
+
+  <!-- Legend Bar (generous spacing, zero collision, exact polarity matching ontology.json) -->
+  <rect x="20" y="72" width="1080" height="36" fill="#EFECE3" stroke="#C8C3B6" stroke-width="1"/>
+  <line x1="36" y1="90" x2="66" y2="90" stroke="#161616" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="74" y="95" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#161616">분석, 근거, 의존 (grounds / relies_on)</text>
+
+  <line x1="334" y1="90" x2="364" y2="90" stroke="#A6261E" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+  <text x="372" y="95" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#A6261E">사각지대 노출 (exposes_gap)</text>
+
+  <line x1="570" y1="90" x2="600" y2="90" stroke="#2C4A6B" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <text x="608" y="95" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#2C4A6B">오라클 평가 (evaluated_by)</text>
+
+  <line x1="794" y1="90" x2="824" y2="90" stroke="#1F6E4A" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="832" y="95" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="#1F6E4A">수칙으로 방어됨 (informs / mitigated_by)</text>
+
+  <!-- Layer 1 Band: C Idioms (y: 120..226) -->
+  <rect x="20" y="120" width="1080" height="106" fill="#FFFDF4" stroke="#161616" stroke-width="1.5"/>
+  <rect x="20" y="120" width="122" height="106" fill="#FFD200" stroke="#161616" stroke-width="1.5"/>
+  <text x="81" y="164" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="12" font-weight="900" fill="#141414">LAYER 1</text>
+  <text x="81" y="186" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="900" fill="#141414">C 위험 관용구</text>
+
+  <!-- L1 Nodes: x = 160, 392, 624, 856 (width 212 each, gap 20) -->
+  <rect x="160" y="136" width="212" height="74" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="266" y="164" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="800" fill="#161616">출력 매개변수</text>
+  <text x="266" y="188" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11.5" fill="#4E4B45">int *out, 널과 미초기화</text>
+
+  <rect x="392" y="136" width="212" height="74" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="498" y="164" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="800" fill="#161616">태그 있는 공용체</text>
+  <text x="498" y="188" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11.5" fill="#4E4B45">tag + union 변형 오독</text>
+
+  <rect x="624" y="136" width="212" height="74" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="730" y="164" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="800" fill="#161616">타입 펀닝 공용체</text>
+  <text x="730" y="188" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11.5" fill="#4E4B45">교차 필드 비트 재해석</text>
+
+  <rect x="856" y="136" width="212" height="74" rx="3" fill="#FFFFFF" stroke="#A6261E" stroke-width="2"/>
+  <text x="962" y="164" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14.5" font-weight="800" fill="#A6261E">직역 unsafe와 운영 이탈</text>
+  <text x="962" y="188" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11.5" fill="#4E4B45">c2rust 직역과 조용한 이탈</text>
+
+  <!-- Layer 2 Band: Mathematical Foundations (y: 264..376) -->
+  <rect x="20" y="264" width="1080" height="112" fill="#F5F3EC" stroke="#161616" stroke-width="1.5"/>
+  <rect x="20" y="264" width="122" height="112" fill="#141414" stroke="#161616" stroke-width="1.5"/>
+  <text x="81" y="310" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="12" font-weight="900" fill="#FFD200">LAYER 2</text>
+  <text x="81" y="332" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">수학적 토대</text>
+
+  <rect x="160" y="280" width="212" height="80" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="266" y="306" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#161616">추상 해석과 격자</text>
+  <text x="266" y="328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">must(교집합), may(합집합)</text>
+  <text x="266" y="347" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11" fill="#4E4B45">Knaster-Tarski 고정점</text>
+
+  <rect x="392" y="280" width="212" height="80" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="498" y="306" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#161616">대수적 데이터 타입</text>
+  <text x="498" y="328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">곱 타입(튜플), 합 타입(enum)</text>
+  <text x="498" y="347" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11" fill="#4E4B45">Option, Result, enum</text>
+
+  <rect x="624" y="280" width="212" height="80" rx="3" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <text x="730" y="306" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#161616">집합 제약과 역방향 CFG</text>
+  <text x="730" y="328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">Andersen 추이 폐포</text>
+  <text x="730" y="347" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11" fill="#4E4B45">analyze_reaching_writes</text>
+
+  <rect x="856" y="280" width="212" height="80" rx="3" fill="#FFFFFF" stroke="#2C4A6B" stroke-width="2"/>
+  <text x="962" y="306" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#2C4A6B">타입 이론과 형식 논리</text>
+  <text x="962" y="328" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">건전성, 변성, 고차 다형성</text>
+  <text x="962" y="347" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#4E4B45">술어 논리, 형식화 공백</text>
+
+  <!-- Layer 3 Band: Tools, Compiler & Oracles (y: 416..532) -->
+  <rect x="20" y="416" width="1080" height="116" fill="#FFFFFF" stroke="#161616" stroke-width="1.5"/>
+  <rect x="20" y="416" width="122" height="116" fill="#2C4A6B" stroke="#161616" stroke-width="1.5"/>
+  <text x="81" y="464" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="12" font-weight="900" fill="#FFD200">LAYER 3</text>
+  <text x="81" y="486" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">도구와 컴파일러</text>
+
+  <rect x="160" y="432" width="212" height="84" rx="3" fill="#FFFDF4" stroke="#161616" stroke-width="2"/>
+  <text x="266" y="458" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="13.5" font-weight="800" fill="#161616">PROCTOR와 nopcrat</text>
+  <text x="266" y="480" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">crat 12크레이트, 16패스</text>
+  <text x="266" y="499" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#4E4B45">선택적 LLM JSON 계약</text>
+
+  <rect x="392" y="432" width="212" height="84" rx="3" fill="#FFFDF4" stroke="#161616" stroke-width="2"/>
+  <text x="498" y="458" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="13" font-weight="800" fill="#161616">Urcrat과 union_replacer</text>
+  <text x="498" y="480" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">enum 변환, bytemuck 4등급</text>
+  <text x="498" y="499" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11" fill="#A6261E">NoUninit mut만 unsafe</text>
+
+  <rect x="624" y="432" width="212" height="84" rx="3" fill="#FDF2F1" stroke="#A6261E" stroke-width="2.2"/>
+  <text x="730" y="458" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="13.5" font-weight="800" fill="#A6261E">rustc 타입 검사기</text>
+  <text x="730" y="480" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#161616">건전성 버그 30건, 메모리 11건</text>
+  <text x="730" y="499" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11" fill="#A6261E">평균 1,291일 잠복 (1.93.0 기준)</text>
+
+  <rect x="856" y="432" width="212" height="84" rx="3" fill="#EEF4FA" stroke="#2C4A6B" stroke-width="2"/>
+  <text x="962" y="458" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="800" fill="#2C4A6B">검증 오라클 3종</text>
+  <text x="962" y="480" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#161616">ASan/Miri 11/30, Chalk 2/7</text>
+  <text x="962" y="499" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="11" fill="#4E4B45">a-mir-formality 3/30</text>
+
+  <!-- Layer 4 Band: Engineering Defenses (y: 576..686) -->
+  <rect x="20" y="576" width="1080" height="110" fill="#F2F8F4" stroke="#161616" stroke-width="1.5"/>
+  <rect x="20" y="576" width="122" height="110" fill="#1F6E4A" stroke="#161616" stroke-width="1.5"/>
+  <text x="81" y="621" text-anchor="middle" font-family="'SF Mono',Menlo,monospace" font-size="12" font-weight="900" fill="#FFD200">LAYER 4</text>
+  <text x="81" y="643" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">실무 방어 수칙</text>
+
+  <rect x="160" y="592" width="212" height="78" rx="3" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="2"/>
+  <text x="266" y="620" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="800" fill="#1F6E4A">FFI 래퍼와 ADT 경계</text>
+  <text x="266" y="644" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">수칙 1, 4, 6 / Option, Result</text>
+
+  <rect x="392" y="592" width="212" height="78" rx="3" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="2"/>
+  <text x="498" y="620" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="800" fill="#1F6E4A">바이트 버퍼 격리</text>
+  <text x="498" y="644" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">수칙 2, 3 / repr(C) + bytemuck</text>
+
+  <rect x="624" y="592" width="212" height="78" rx="3" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="2"/>
+  <text x="730" y="620" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="800" fill="#1F6E4A">제네릭 억제와 부정 테스트</text>
+  <text x="730" y="644" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">수칙 7, 8 / 중첩 억제, 툴체인 점검</text>
+
+  <rect x="856" y="592" width="212" height="78" rx="3" fill="#FFFFFF" stroke="#1F6E4A" stroke-width="2"/>
+  <text x="962" y="620" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="800" fill="#1F6E4A">동적 검증과 운영 스트레스</text>
+  <text x="962" y="644" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#4E4B45">수칙 5, 9, 10 / ASan, Miri, OS</text>
+
+  <!-- SEMANTIC EDGES (all 20 edges from ontology.json routed cleanly in inter-band channels!) -->
+
+  <!-- Band 1 -> Band 2 channel (y: 226..264) -->
+  <!-- 1. c-outparam -> math-abstract-interp -->
+  <line x1="252" y1="210" x2="252" y2="276" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <!-- 2. c-outparam -> math-adt -->
+  <path d="M 300 210 L 300 238 L 456 238 L 456 276" fill="none" stroke="#161616" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <!-- 3. c-tagged-union -> math-adt -->
+  <line x1="498" y1="210" x2="498" y2="276" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <!-- 4. c-type-punning -> math-set-cfg -->
+  <line x1="730" y1="210" x2="730" y2="276" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- 5. c-raw-unsafe -> tool-proctor (routed along right/inter-band channel y=248 -> left corridor x=150 -> y=470) -->
+  <path d="M 920 210 L 920 248 L 148 248 L 148 470 L 156 470" fill="none" stroke="#161616" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+  <!-- 20. c-raw-unsafe -> def-runtime-stress (routed cleanly down right margin x=1084 -> y=631) -->
+  <path d="M 1068 173 L 1086 173 L 1086 631 L 1072 631" fill="none" stroke="#1F6E4A" stroke-width="1.9" marker-end="url(#arr-green)"/>
+
+  <!-- Band 2 -> Band 3 channel (y: 376..416) -->
+  <!-- 6. math-abstract-interp -> tool-proctor -->
+  <line x1="252" y1="360" x2="252" y2="428" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <!-- 7. math-adt -> tool-proctor -->
+  <path d="M 456 360 L 456 388 L 310 388 L 310 428" fill="none" stroke="#161616" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <!-- 8. math-adt -> tool-union -->
+  <line x1="498" y1="360" x2="498" y2="428" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <!-- 9. math-set-cfg -> tool-union -->
+  <path d="M 700 360 L 700 398 L 548 398 L 548 428" fill="none" stroke="#161616" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <!-- 13. math-type-logic -> tool-rustc (exposes_gap, red dashed) -->
+  <path d="M 920 360 L 920 398 L 758 398 L 758 428" fill="none" stroke="#A6261E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+  <!-- 10. math-type-logic -> tool-oracles (grounds, dark solid!) -->
+  <line x1="962" y1="360" x2="962" y2="428" stroke="#161616" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Intra-Band 3 edges (Safe Rust relies_on rustc + rustc evaluated_by oracles) -->
+  <!-- 11. tool-proctor -> tool-rustc (routed along bottom of band 3 y=524) -->
+  <path d="M 328 516 L 328 525 L 672 525 L 672 520" fill="none" stroke="#161616" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <!-- 12. tool-union -> tool-rustc (direct horizontal bridge) -->
+  <line x1="604" y1="474" x2="620" y2="474" stroke="#161616" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <!-- 14. tool-rustc -> tool-oracles (evaluated_by, slate) -->
+  <line x1="836" y1="474" x2="852" y2="474" stroke="#2C4A6B" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+
+  <!-- Band 3 -> Band 4 channel (y: 532..576) -->
+  <!-- 15. tool-proctor -> def-ffi-adt -->
+  <line x1="252" y1="516" x2="252" y2="588" stroke="#1F6E4A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- 16. tool-union -> def-ffi-adt -->
+  <path d="M 456 516 L 456 552 L 310 552 L 310 588" fill="none" stroke="#1F6E4A" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <!-- 17. tool-union -> def-bytemuck -->
+  <line x1="498" y1="516" x2="498" y2="588" stroke="#1F6E4A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- 18. tool-rustc -> def-generics-neg -->
+  <line x1="730" y1="516" x2="730" y2="588" stroke="#1F6E4A" stroke-width="2" marker-end="url(#arr-green)"/>
+  <!-- 19. tool-rustc -> def-runtime-stress -->
+  <path d="M 780 516 L 780 554 L 938 554 L 938 588" fill="none" stroke="#1F6E4A" stroke-width="2" marker-end="url(#arr-green)"/>
+</svg>

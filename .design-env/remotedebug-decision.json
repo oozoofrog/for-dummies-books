@@ -1,0 +1,32 @@
+{
+  "annotations" : [
+
+  ],
+  "checklist" : [
+
+  ],
+  "decidedAt" : "2026-12-07T10:13:51Z",
+  "decision" : "approve",
+  "decisionId" : "53B60360-F9EF-43A8-A152-38136907AAF3",
+  "device" : {
+    "id" : "d_50d6caab",
+    "name" : "iPhone"
+  },
+  "itemId" : "c-to-rust-for-dummies-round-1",
+  "mediaDecisions" : [
+
+  ],
+  "note" : "",
+  "reviewId" : "rv_d744291a8739",
+  "revision" : 1,
+  "selections" : {
+    "candidate" : [
+      "wiley-classic-print"
+    ]
+  },
+  "sourceBot" : "design-workbench",
+  "title" : "C to Rust For Dummies · Round 1 디자인 시안 검토",
+  "type" : "rd.review.decision",
+  "version" : 1,
+  "via" : "app"
+}

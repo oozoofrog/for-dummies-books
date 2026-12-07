@@ -6,7 +6,7 @@
 
 | 책 제목 | 판본 | 다운로드 | 원고 경로 |
 | --- | --- | --- | --- |
-| C to Rust For Dummies | `c-to-rust-v1.2.0` | [EPUB3 내려받기](https://github.com/oozoofrog/for-dummies-books/releases/download/c-to-rust-v1.2.0/c-to-rust-for-dummies.epub) | [books/c-to-rust-for-dummies](books/c-to-rust-for-dummies) |
+| C to Rust For Dummies | `c-to-rust-v1.3.0` | [EPUB3 내려받기](https://github.com/oozoofrog/for-dummies-books/releases/download/c-to-rust-v1.3.0/c-to-rust-for-dummies.epub) | [books/c-to-rust-for-dummies](books/c-to-rust-for-dummies) |
 
 ## 로컬 빌드
 
