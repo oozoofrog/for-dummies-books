@@ -25,6 +25,10 @@ FORBIDDEN_PATTERNS = {
     "raw_url_in_prose": re.compile(r"https?://"),
     "colon_in_prose": re.compile(r"(?<!https)(?<!http):(?=\s|$)"),
     "register_mix_polite": re.compile(r"(?:합니다|입니다|하세요|십시오|습니다)(?=[.!?\s]|$)"),
+    "swift_ios_leak": re.compile(
+        r"\b(?:Swift|iOS|Objective-C|NSError|withUnsafeBytes|UnsafeMutablePointer|associatedtype|any Protocol|some Protocol)\b",
+        re.I,
+    ),
 }
 
 KEY_NUMBERS = [
@@ -104,6 +108,14 @@ def audit_epub(epub_path: Path) -> int:
             z.read(name).decode("utf-8")
             for name in chapters
         )
+        svg_all = " ".join(
+            z.read(name).decode("utf-8")
+            for name in svg_files
+        )
+    svg_swift_hits = FORBIDDEN_PATTERNS["swift_ios_leak"].findall(svg_all)
+    if svg_swift_hits:
+        counts["swift_ios_leak"] += len(svg_swift_hits)
+        samples["swift_ios_leak"].extend(f"SVG: {m}" for m in svg_swift_hits[:5])
     missing_nums = [num for num in KEY_NUMBERS if num not in raw_all]
 
     char_count_with_spaces = len(full_text)

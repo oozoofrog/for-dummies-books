@@ -12,8 +12,7 @@
 | PROCTOR 프레임워크 *IEEE S&P* 2026 | 공개 저장소 코드 및 보도 확인 | `Yale-PROCTOR/proctor`, `crat`, `proctor-sp-dockerfile` 코드에서 확인한 12개 크레이트와 16개 패스 구조만 적었다. 유료 PDF와 Zenodo 내부 파일은 열람하지 못해 벤치마크 수치는 제외했다 |
 | 출력 매개변수 변환 *ACM TOSEM* 2026 | 공개 저장소 코드 및 출판 목록 확인 | `kaist-plrg/nopcrat`과 `outparam_replacer` 코드, PLDI 2024 이후 풀 리퀘스트에서 확인한 분석 기법만 적었다. 유료 PDF 내부 수치는 제외했다 |
 | 타입 펀닝 공용체 보안 *IEEE S&P* 2026 | 공개 저장소 코드 및 출판 목록 확인 | `union_replacer/src/punning` 코드에서 확인한 Andersen 분석, 역방향 CFG, `bytemuck` 분류와 생성 구조체만 적었다. 유료 PDF 내부 수치는 제외했다 |
-| 본문의 C와 Swift 비교 코드 | 개념 설명용 가상 예시 | 논문 원문 발췌가 아니며, 독자 이해를 돕기 위해 작성한 개념 비교 예시다 |
-| Swift 컴파일러와의 비교 | 구조적 유추 | `rustc`에서 집계된 건전성 버그 수치를 Swift 컴파일러 결함률로 대입할 수 없다 |
+| 본문의 C 직역과 관용적 Rust 비교 코드 | 개념 설명용 가상 예시 | 논문 원문 발췌가 아니며, 독자 이해를 돕기 위해 작성한 개념 비교 예시다 |
 
 ## 참고 문헌
 

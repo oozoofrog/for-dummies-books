@@ -2,7 +2,7 @@
   <rect width="960" height="420" fill="#FFFFFF"/>
   <!-- Title -->
   <rect x="20" y="18" width="920" height="46" fill="#141414"/>
-  <text x="40" y="48" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" font-weight="800" fill="#FFD200">C 관용구 3종이 정적 분석을 거쳐 안전한 Rust와 Swift 타입으로 바뀌는 대응표</text>
+  <text x="40" y="48" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" font-weight="800" fill="#FFD200">C 관용구 3종이 정적 분석을 거쳐 안전한 Rust 타입으로 바뀌는 대응표</text>
 
   <!-- Column headers -->
   <rect x="24" y="80" width="200" height="36" fill="#FFD200" stroke="#141414" stroke-width="2"/>
@@ -15,7 +15,7 @@
   <text x="628" y="104" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">Rust 변환 결과</text>
 
   <rect x="748" y="80" width="192" height="36" fill="#2C4A6B"/>
-  <text x="844" y="104" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">Swift 대응 구조</text>
+  <text x="844" y="104" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">제거되는 C 위험</text>
 
   <!-- Row 1: Output Parameters -->
   <rect x="24" y="132" width="200" height="82" rx="4" fill="#FFFDF4" stroke="#141414" stroke-width="2"/>
@@ -36,9 +36,9 @@
   <text x="542" y="202" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#333333">반환값 중심으로 일괄 변환</text>
 
   <rect x="748" y="132" width="192" height="82" rx="4" fill="#EEF4FA" stroke="#2C4A6B" stroke-width="1.5"/>
-  <text x="758" y="160" font-family="'SF Mono',Menlo,monospace" font-size="11.5" font-weight="700" fill="#141414">throws, Result, Optional</text>
-  <text x="762" y="184" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#333333">NSError 이중 포인터를</text>
-  <text x="762" y="202" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#333333">래퍼 내부에서 닫음</text>
+  <text x="760" y="160" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">널과 미초기화 읽기 제거</text>
+  <text x="760" y="184" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">호출부가 빈 포인터를 넘겨</text>
+  <text x="760" y="202" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">쓰레기 값을 읽는 오류 차단</text>
 
   <!-- Row 2: Tagged Union -->
   <rect x="24" y="228" width="200" height="76" rx="4" fill="#FFFDF4" stroke="#141414" stroke-width="2"/>
@@ -57,8 +57,8 @@
   <text x="542" y="282" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#333333">안전한 대수적 데이터 타입</text>
 
   <rect x="748" y="228" width="192" height="76" rx="4" fill="#EEF4FA" stroke="#2C4A6B" stroke-width="1.5"/>
-  <text x="762" y="258" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#141414">연관 값을 가진 enum</text>
-  <text x="762" y="282" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12.5" fill="#333333">switch 패턴 매칭 강제</text>
+  <text x="760" y="258" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">잘못된 필드 오독 차단</text>
+  <text x="760" y="282" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">match가 활성 변형을 강제</text>
 
   <!-- Row 3: Type-Punning Union -->
   <rect x="24" y="318" width="200" height="86" rx="4" fill="#FFFDF4" stroke="#141414" stroke-width="2"/>
@@ -79,7 +79,7 @@
   <text x="542" y="388" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="11.5" fill="#B8332A">NoUninit 가변 참조만 unsafe</text>
 
   <rect x="748" y="318" width="192" height="86" rx="4" fill="#EEF4FA" stroke="#2C4A6B" stroke-width="1.5"/>
-  <text x="762" y="346" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">고정 바이트 버퍼 값 타입</text>
-  <text x="762" y="370" font-family="'SF Mono',Menlo,monospace" font-size="12" fill="#333333">withUnsafeBytes</text>
-  <text x="762" y="391" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">내부 캡슐화</text>
+  <text x="760" y="346" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13.5" font-weight="700" fill="#141414">원시 포인터 캐스팅 격리</text>
+  <text x="760" y="370" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">패딩 비트 노출 위험을</text>
+  <text x="760" y="391" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" fill="#333333">NoUninit 경계로 국한</text>
 </svg>

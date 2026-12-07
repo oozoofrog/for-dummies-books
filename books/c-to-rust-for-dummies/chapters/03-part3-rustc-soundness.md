@@ -60,7 +60,7 @@
 ::: {.callout .warning}
 <p class="callout-badge">함정 주의</p>
 
-`implied bounds`가 관여한 7건과 `dyn` 트레이트 객체가 관여한 6건은 단 한 건의 예외도 없이 모두 메모리 버그였다. Swift 코드에서 `associatedtype`, `any Protocol`, `some Protocol`을 여러 겹으로 엮을 때도 같은 종류의 복잡도가 커진다는 점을 경계할 필요가 있다. 단 `rustc` 결함 수치를 Swift 컴파일러 결함률로 곧장 옮겨 해석할 수는 없다.
+`implied bounds`가 관여한 7건과 `dyn` 트레이트 객체가 관여한 6건은 단 한 건의 예외도 없이 모두 메모리 버그였다. 수명과 `associated type`, `implied bounds`, `dyn` 트레이트 객체를 여러 겹으로 엮을수록 타입 검사기가 놓칠 수 있는 경계 조합이 급격히 늘어남을 경계할 필요가 있다.
 :::
 
 ::: {.callout .tech}
