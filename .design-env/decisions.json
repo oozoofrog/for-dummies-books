@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "lockedAt": "2026-12-07T08:37:12.623Z",
+  "project": {
+    "name": "C to Rust For Dummies",
+    "slug": "c-to-rust-for-dummies",
+    "oneLiner": "C 코드를 Rust로 옮길 때 정적 분석 타입 복원(PROCTOR 16패스)과 rustc 건전성 버그 30건을 For Dummies 시리즈 정통 조판으로 풀어낸 한국어 EPUB3 안내서",
+    "audience": "C·Rust 시스템 개발자 및 정적 분석·컴파일러 안전성 입문자",
+    "platforms": [
+      "web"
+    ],
+    "references": [
+      "서점에서 펼치는 정통 Wiley For Dummies 종이책의 노랑·검정 부/장 오프너, 원형 4종 아이콘 콜아웃, 회색 사이드바, Part of Tens 대형 번호 배지",
+      "Apple Books·macOS·iOS EPUB3 리더기에서 라이트 모드와 다크 모드를 오가도 대비가 무너지지 않는 조판",
+      "긴 한국어 제목과 영문 Rust 식별자(#[repr(C, align(...))], analyze_reaching_writes)가 표와 코드 블록에서 깨지지 않는 레이아웃"
+    ],
+    "constraints": [
+      "EPUB3 XHTML + CSS에서 JavaScript 없이 정적 렌더링으로 100% 동일하게 구현될 것",
+      "본문 unslop 규칙(굵은 강조 남용 금지, 장식 이모지 금지, 한 문장 130자 이하)과 충돌하지 않을 것",
+      "라이트·다크 리더기 양쪽에서 노랑(#FFD200)과 먹색(#141414) 대비가 선명할 것"
+    ]
+  },
+  "selectedCandidate": {
+    "id": "wiley-classic-print",
+    "name": "클래식 Wiley 인쇄판",
+    "tagline": "명조 본문 + 초굵은 고딕 제목 + 원형 흑백·노랑 라인아트 아이콘의 정통 종이책 For Dummies",
+    "rationale": "실제 Wiley For Dummies 원서처럼 명조 본문으로 긴 글의 가독성을 챙기고, 두꺼운 검정 규칙선·원형 4종 아이콘·회색 사이드바·검정 사각 Part of Tens 번호로 종이책 특유의 권위와 친근함을 살립니다.",
+    "referenceMetaphor": "서점에서 펼치는 정통 Wiley For Dummies 종이책 원서",
+    "palette": {
+      "light": {
+        "canvas": "#EAE6DC",
+        "surface": "#FCFAF4",
+        "surfaceElevated": "#FFFFFF",
+        "textPrimary": "#161616",
+        "textSecondary": "#4E4B45",
+        "border": "#C8C3B6",
+        "borderStrong": "#161616",
+        "accent": "#FFD200",
+        "accentForeground": "#141414",
+        "danger": "#A6261E",
+        "success": "#1F6E4A",
+        "warning": "#9A6700"
+      },
+      "dark": {
+        "canvas": "#0E0E0D",
+        "surface": "#181715",
+        "surfaceElevated": "#23211D",
+        "textPrimary": "#EEECE4",
+        "textSecondary": "#A9A497",
+        "border": "#3C3931",
+        "borderStrong": "#E4DEC9",
+        "accent": "#F2C800",
+        "accentForeground": "#141414",
+        "danger": "#F06A61",
+        "success": "#4ADE80",
+        "warning": "#FACC15"
+      }
+    },
+    "typography": {
+      "displayFont": "'Helvetica Neue', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",
+      "bodyFont": "'AppleMyungjo', 'Noto Serif KR', Georgia, serif",
+      "monoFont": "'SF Mono', Menlo, Consolas, monospace",
+      "appleFontDesign": "serif",
+      "baseSizePx": 16,
+      "scaleRatio": 1.24
+    },
+    "defaultDials": {
+      "density": 46,
+      "warmth": 64,
+      "borderClarity": 82,
+      "roundness": 8,
+      "motion": 10
+    }
+  },
+  "dials": {
+    "density": 46,
+    "warmth": 64,
+    "borderClarity": 82,
+    "roundness": 8,
+    "motion": 10
+  },
+  "rejectedPatterns": [
+    "purple-gradients",
+    "nested-cards",
+    "decorative-badges",
+    "heavy-drop-shadows",
+    "fixed-font-sizes",
+    "excessive-3d-neon-bloom",
+    "decorative-step-numbers",
+    "cream-terracotta-cliche"
+  ],
+  "notes": "",
+  "realContent": {
+    "appTitle": "C to Rust For Dummies",
+    "primaryAction": "EPUB3 조판 컴파일",
+    "secondaryAction": "시안 3종 비교",
+    "navItems": [
+      "서문 · 안내 상자",
+      "제1부 · PROCTOR 16패스",
+      "제2부 · 출력 매개변수와 공용체",
+      "제3부 · rustc 결함 30건",
+      "제4부 · 10가지 핵심 수칙"
+    ],
+    "metrics": [
+      {
+        "label": "rustc 건전성 버그",
+        "value": "30건",
+        "delta": "메모리 버그 11건"
+      },
+      {
+        "label": "평균 잠복 기간",
+        "value": "1,291일",
+        "delta": "최대 3,552일"
+      },
+      {
+        "label": "PROCTOR 정적 패스",
+        "value": "16패스",
+        "delta": "12개 크레이트"
+      }
+    ],
+    "workspaceTitle": "C to Rust For Dummies 핵심 장 구성",
+    "workspaceItems": [
+      {
+        "title": "1장 · 문법만 직역하면 unsafe 폭탄이 그대로 남는다",
+        "subtitle": "c2rust 한계 · 개별 도구 5종(concrat~forcrat) · 논문 4편 전체 지도",
+        "status": "제1부",
+        "meta": "핵심 기억"
+      },
+      {
+        "title": "4장 · 한 지붕 아래 두 얼굴의 공용체를 갈라놓는다",
+        "subtitle": "Urcrat 태그 공용체 -> enum · Andersen + 역방향 CFG + bytemuck 4등급",
+        "status": "제2부",
+        "meta": "함정 주의"
+      },
+      {
+        "title": "6장 · 버그는 평균 1,291일을 숨어 있었고 기존 도구는 19건을 놓쳤다",
+        "subtitle": "ASan/Miri 11/30 · Chalk 2/7 · a-mir-formality 3/30 · 공식 문서 공백",
+        "status": "제3부",
+        "meta": "깊이 보기"
+      },
+      {
+        "title": "7장 · C에서 Rust로 옮기는 개발자가 당장 지킬 실전 수칙 10가지",
+        "subtitle": "FFI 래퍼 경계 · ASan/Miri CI · 타깃 OS 실행 및 동시성 백프레셔 검증",
+        "status": "제4부",
+        "meta": "Part of Tens"
+      }
+    ],
+    "longStringSample": "#[repr(C, align(8))] struct PunningBuffer { raw: [u8; 64] } — analyze_reaching_writes / arXiv:2608.28713v1",
+    "emptyState": {
+      "title": "아직 선택된 For Dummies 내면 조판이 없습니다",
+      "body": "상단 Draft Prototype 탭에서 클래식 인쇄판, 모던 e-리더판, 고밀도 핸드북판 3종을 비교하고 다이얼을 조정해 주세요.",
+      "action": "시안 비교 시작"
+    },
+    "errorState": {
+      "title": "다크 모드 노랑 대비 경고",
+      "body": "어두운 배경 위에 짙은 노랑 글자나 검정 선이 겹치면 가독성이 떨어집니다. 다크 모드 전용 노랑(#F5C800)과 어두운 잉크(#141414) 배지 조합을 유지하세요.",
+      "retryLabel": "대비 토큰 재검사"
+    }
+  }
+}

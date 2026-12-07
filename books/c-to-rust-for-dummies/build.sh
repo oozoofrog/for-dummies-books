@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$ROOT_DIR/../.." && pwd)"
+TOKENS_CSS="$REPO_ROOT/.design-env/generated/web/tokens.css"
 DIST_DIR="$ROOT_DIR/dist"
 OUT_EPUB="$DIST_DIR/c-to-rust-for-dummies.epub"
 COPY_DOWNLOADS=0
@@ -30,6 +32,16 @@ EOF
   fi
 fi
 
+# Combine compiled design-workbench tokens.css + book.css into one self-contained EPUB3 stylesheet
+COMBINED_CSS="$(mktemp /tmp/c-to-rust-epub-XXXXXX.css)"
+trap 'rm -f "$COMBINED_CSS"' EXIT
+
+if [[ -f "$TOKENS_CSS" ]]; then
+  cat "$TOKENS_CSS" "$ROOT_DIR/styles/book.css" > "$COMBINED_CSS"
+else
+  cat "$ROOT_DIR/styles/book.css" > "$COMBINED_CSS"
+fi
+
 pandoc \
   "$ROOT_DIR/book.yaml" \
   "$ROOT_DIR/chapters/00-introduction.md" \
@@ -40,10 +52,11 @@ pandoc \
   "$ROOT_DIR/chapters/05-appendix-limits-and-sources.md" \
   --from=markdown+pipe_tables+fenced_code_blocks+backtick_code_blocks+fenced_divs+footnotes+implicit_figures \
   --to=epub3 \
+  --lua-filter="$ROOT_DIR/scripts/dummies-layout.lua" \
   --split-level=2 \
   --toc \
   --toc-depth=2 \
-  --css="$ROOT_DIR/styles/book.css" \
+  --css="$COMBINED_CSS" \
   --epub-cover-image="$ROOT_DIR/assets/cover.png" \
   --resource-path="$ROOT_DIR/chapters:$ROOT_DIR/assets:$ROOT_DIR" \
   --syntax-highlighting=monochrome \

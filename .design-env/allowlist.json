@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "ruleId": "web-raw-hex",
+      "path": "docs/design/draft-classic-print.html",
+      "reason": "Phase 2 contrasting candidate specimen archived for co-design reference; production EPUB3 consumes .design-env/generated/web/tokens.css via styles/book.css"
+    },
+    {
+      "ruleId": "web-raw-hex",
+      "path": "docs/design/draft-modern-ereader.html",
+      "reason": "Phase 2 contrasting candidate specimen archived for co-design reference; production EPUB3 consumes .design-env/generated/web/tokens.css via styles/book.css"
+    },
+    {
+      "ruleId": "web-raw-hex",
+      "path": "docs/design/draft-dense-handbook.html",
+      "reason": "Phase 2 contrasting candidate specimen archived for co-design reference; production EPUB3 consumes .design-env/generated/web/tokens.css via styles/book.css"
+    }
+  ]
+}

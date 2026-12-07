@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 2 — 모던 e-리더 For Dummies (Apple Books 최적화)</title>
+<style>
+  :root {
+    --canvas: #F2F3F5;
+    --page: #FFFFFF;
+    --ink: #181A1F;
+    --ink-muted: #5A606B;
+    --yellow: #FFD200;
+    --yellow-soft: #FFF8D6;
+    --yellow-ink: #141414;
+    --tip: #1C6B48;
+    --tip-soft: #EDF8F2;
+    --warn: #B8332A;
+    --warn-soft: #FDF0EF;
+    --tech: #2B4C6F;
+    --tech-soft: #EEF4FA;
+    --sidebar-bg: #F6F7F9;
+    --hairline: #DFE3EA;
+    --code-bg: #F4F6F8;
+    --body-font: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", -apple-system, sans-serif;
+    --mono-font: "SF Mono", Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --canvas: #0B0C0E;
+    --page: #15171A;
+    --ink: #EEF0F4;
+    --ink-muted: #9BA2AE;
+    --yellow: #F5C800;
+    --yellow-soft: rgba(245, 200, 0, 0.12);
+    --yellow-ink: #141414;
+    --tip: #4ADE80;
+    --tip-soft: rgba(74, 222, 128, 0.10);
+    --warn: #F87171;
+    --warn-soft: rgba(248, 113, 113, 0.11);
+    --tech: #60A5FA;
+    --tech-soft: rgba(96, 165, 250, 0.11);
+    --sidebar-bg: #1D2025;
+    --hairline: #2B3038;
+    --code-bg: #1E2126;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--ink);
+    font-family: var(--body-font); font-size: 15.5px; line-height: 1.84;
+    word-break: keep-all;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 20px; background: #141414; color: #FFD200;
+    font-size: 13px; font-weight: 700; border-bottom: 3px solid #FFD200;
+  }
+  .toolbar button {
+    background: #FFD200; color: #141414; border: 0; border-radius: 6px;
+    padding: 5px 12px; font-weight: 800; cursor: pointer; font-size: 12px;
+  }
+  .book-page {
+    max-width: 720px; margin: 28px auto; padding: 48px 52px 60px;
+    background: var(--page); border-radius: 10px;
+    border: 1px solid var(--hairline);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  /* Part Opener with Diagonal Yellow Ribbon */
+  .part-opener {
+    background: #141414; color: #FFFFFF;
+    border-radius: 10px; padding: 28px 30px;
+    margin-bottom: 40px; position: relative; overflow: hidden;
+    border-bottom: 6px solid var(--yellow);
+  }
+  .part-kicker {
+    display: inline-block; background: var(--yellow); color: var(--yellow-ink);
+    font-size: 12px; font-weight: 900; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .part-title {
+    font-size: 28px; font-weight: 900; line-height: 1.28; margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .in-this-part {
+    background: rgba(255,255,255,0.08); border-radius: 8px;
+    padding: 12px 16px; font-size: 13.5px; color: #E5E7EB;
+  }
+  .in-this-part ul { margin: 6px 0 0; padding-left: 18px; }
+  /* Chapter Opener */
+  .chapter-pill {
+    display: inline-block; background: var(--yellow); color: var(--yellow-ink);
+    font-size: 12.5px; font-weight: 900; padding: 3px 12px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .chapter-title {
+    font-size: 24px; font-weight: 900; line-height: 1.32;
+    margin: 0 0 18px; letter-spacing: -0.02em;
+  }
+  .in-this-chapter {
+    background: var(--yellow-soft);
+    border: 1px solid var(--yellow);
+    border-radius: 8px; padding: 16px 20px; margin: 0 0 26px;
+    font-size: 14px; line-height: 1.65;
+  }
+  .in-this-chapter-title {
+    font-size: 12.5px; font-weight: 900; margin: 0 0 8px;
+    color: var(--ink); letter-spacing: 0.04em;
+  }
+  .in-this-chapter ul { margin: 0; padding-left: 18px; }
+  .in-this-chapter li { margin: 4px 0; }
+  h3 {
+    font-size: 18px; font-weight: 800; margin: 28px 0 10px;
+    letter-spacing: -0.015em;
+  }
+  p { margin: 12px 0; }
+  code {
+    font-family: var(--mono-font); font-size: 0.85em;
+    background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--hairline);
+    border-radius: 8px; padding: 14px 16px;
+    font-family: var(--mono-font); font-size: 13px; line-height: 1.55;
+    overflow-x: auto; margin: 18px 0;
+  }
+  /* Modern Rounded-Square Icon Callouts */
+  .dummies-callout {
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+    margin: 18px 0; padding: 14px 18px;
+    border-radius: 8px; border-left: 4px solid var(--yellow);
+    background: var(--yellow-soft);
+  }
+  .dummies-callout.tip { border-left-color: var(--tip); background: var(--tip-soft); }
+  .dummies-callout.warning { border-left-color: var(--warn); background: var(--warn-soft); }
+  .dummies-callout.tech { border-left-color: var(--tech); background: var(--tech-soft); }
+  .dummies-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--yellow); color: #141414;
+  }
+  .dummies-callout.tip .dummies-icon { background: var(--tip); color: #FFFFFF; }
+  .dummies-callout.warning .dummies-icon { background: var(--warn); color: #FFFFFF; }
+  .dummies-callout.tech .dummies-icon { background: var(--tech); color: #FFFFFF; }
+  .dummies-callout-label {
+    font-size: 12px; font-weight: 900; letter-spacing: 0.04em; margin: 0 0 4px;
+  }
+  .dummies-callout.tip .dummies-callout-label { color: var(--tip); }
+  .dummies-callout.warning .dummies-callout-label { color: var(--warn); }
+  .dummies-callout.tech .dummies-callout-label { color: var(--tech); }
+  .dummies-callout p { margin: 0; font-size: 14.5px; line-height: 1.7; }
+  /* Sidebar */
+  .sidebar {
+    background: var(--sidebar-bg); border: 1px solid var(--hairline);
+    border-radius: 10px; margin: 24px 0; overflow: hidden;
+  }
+  .sidebar-head {
+    background: #141414; color: #FFD200;
+    padding: 10px 18px; font-size: 13.5px; font-weight: 800;
+  }
+  .sidebar-body { padding: 14px 18px 16px; font-size: 14px; line-height: 1.72; }
+  .sidebar-body ul { margin: 8px 0 0; padding-left: 18px; }
+  /* Table */
+  table {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    font-size: 13.5px; font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    border-bottom: 3px solid var(--yellow); padding: 9px 10px;
+    text-align: left; font-weight: 800;
+  }
+  tbody td {
+    padding: 9px 10px; border-bottom: 1px solid var(--hairline);
+  }
+  /* Part of Tens */
+  .ten-item {
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+    margin: 20px 0; padding-bottom: 16px; border-bottom: 1px solid var(--hairline);
+  }
+  .ten-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--yellow); color: #141414;
+    font-size: 17px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ten-head { font-size: 16px; font-weight: 800; margin: 0 0 6px; line-height: 1.38; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>시안 2 · 모던 e-리더 For Dummies (휴머니스트 고딕 + 컬러 코딩 SVG 아이콘 + 다크모드 최적화)</span>
+  <button onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'">라이트 / 다크 전환</button>
+</div>
+<main class="book-page">
+  <section class="part-opener">
+    <div class="part-kicker">제1부 · PART 1</div>
+    <h1 class="part-title">C를 Rust로 옮겨도 안전해지지 않는 이유</h1>
+    <div class="in-this-part">
+      <strong>이 부에서 다루는 내용</strong>
+      <ul>
+        <li>1장. 문법만 직역하면 <code>unsafe</code> 폭탄이 그대로 남는다</li>
+        <li>2장. PROCTOR가 16단계 정적 분석으로 코드를 정화하는 흐름</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="chapter-pill">1장 · CHAPTER 1</div>
+  <h2 class="chapter-title">문법만 직역하면 <code>unsafe</code> 폭탄이 그대로 남는다</h2>
+  <div class="in-this-chapter">
+    <div class="in-this-chapter-title">이 장에서 배울 것</div>
+    <ul>
+      <li>구문 변환기 <code>c2rust</code>가 만드는 코드가 왜 여전히 위험한지 이해한다.</li>
+      <li>KAIST와 UNIST 연구팀이 개별 변환 도구 5종을 통합 프레임워크로 발전시킨 흐름을 파악한다.</li>
+      <li>2026년 논문 4편이 어떻게 두 개의 벽으로 이어지는지 전체 지도를 본다.</li>
+    </ul>
+  </div>
+
+  <p>C 코드를 Rust 파일로 바꾸는 일 자체는 어렵지 않다. 구문 변환기 <code>c2rust</code>를 실행하면 C 함수와 구조체가 몇 초 만에 Rust 문법으로 바뀐다. 문제는 변환된 코드의 속살이다. C의 원시 포인터, 전역 가변 상태, 공용체가 Rust의 <code>unsafe</code> 블록 안에 그대로 옮겨 담긴다.</p>
+
+  <div class="dummies-callout remember">
+    <div class="dummies-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+    </div>
+    <div>
+      <div class="dummies-callout-label">핵심 기억</div>
+      <p>C에서 Rust로 넘어갈 때 진짜 목표는 문법 변환이 아니다. <code>unsafe</code> 포인터와 원시 공용체를 컴파일러가 검사할 수 있는 안전한 타입으로 되살리는 일이 핵심이다.</p>
+    </div>
+  </div>
+
+  <div class="dummies-callout tip">
+    <div class="dummies-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+    </div>
+    <div>
+      <div class="dummies-callout-label">실전 팁</div>
+      <p>기존 C 라이브러리를 Rust로 감쌀 때 호출자가 포인터 주소를 넘겨 결과를 받던 함수는 FFI 래퍼 경계 안에서 <code>Option</code>이나 <code>Result</code> 반환으로 닫아 상위 코드를 보호한다.</p>
+    </div>
+  </div>
+
+  <div class="dummies-callout warning">
+    <div class="dummies-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3L2 20h20L12 3z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <div class="dummies-callout-label">함정 주의</div>
+      <p><code>implied bounds</code>가 관여한 7건과 <code>dyn</code> 트레이트 객체가 관여한 6건은 단 한 건의 예외도 없이 모두 메모리 버그였다.</p>
+    </div>
+  </div>
+
+  <div class="dummies-callout tech">
+    <div class="dummies-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+    </div>
+    <div>
+      <div class="dummies-callout-label">깊이 보기</div>
+      <p><code>rustc_private</code>는 Rust 컴파일러 내부 API다. <code>crat</code>은 12개 크레이트에 나뉜 16개 정적 분석 패스를 MIR 위에서 순차 실행한다.</p>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-head">현장 노트. 통합 테스트가 다 통과해도 남는 조용한 이탈</div>
+    <div class="sidebar-body">
+      <p style="margin-top:0;">대형 언어 모델에 기존 서버나 라이브러리 포팅을 통째로 맡기면 컴파일과 통합 테스트를 단번에 통과하는 코드가 빠르게 나오곤 한다. 그러나 정밀 동등성 검증을 돌려 보면 테스트가 직접 검사하지 않은 영역에서 조용한 이탈이 드러난다.</p>
+      <ul>
+        <li>기존 언어 생태계에 있던 라이브러리나 내부 공용 모듈을 모델이 새로 구현하면서 코드 분량이 크게 불어나고 미묘한 동작 차이가 숨어든다.</li>
+        <li>통합 테스트가 명시하지 않은 널 검사, 길이 제한, 디코딩 정책, 캐시 계층, 상태 점검 호출이 누락되거나 임의로 바뀐다.</li>
+        <li>교체된 Rust 라이브러리의 기본 설정값이 원본 라이브러리와 달라 운영 환경에서만 오류나 지연이 발생한다.</li>
+      </ul>
+    </div>
+  </aside>
+
+<pre>// 개념 비교 예시. 논문 원문 발췌가 아니다.
+// C 출력 매개변수를 직역한 원시 Rust 시그니처
+// unsafe fn parse_port(s: *const std::ffi::c_char, out: *mut i32) -> i32
+fn parse_port(text: &amp;str) -&gt; Option&lt;i32&gt; {
+    text.parse::&lt;i32&gt;().ok()
+}</pre>
+
+  <table>
+    <thead>
+      <tr><th>결함 영역</th><th>전체</th><th>메모리 버그</th><th>세부 원인 분포</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>수명 검사</td><td>15건</td><td>8건</td><td>수명 검사 누락 14건, 익명 수명 허용 1건</td></tr>
+      <tr><td>트레이트 시스템</td><td>7건</td><td>3건</td><td>중복 <code>impl</code> 4건, <code>dyn</code> 호환성 누락 1건, orphan 1건, 해석 오류 1건</td></tr>
+      <tr><td>타입 추론</td><td>6건</td><td>0건</td><td>임의의 hidden type 선택 4건, 임의의 타입 인자 선택 2건</td></tr>
+    </tbody>
+  </table>
+
+  <h3>제4부. 10가지 핵심 수칙의 부 미리보기</h3>
+  <div class="ten-item">
+    <div class="ten-num">01</div>
+    <div>
+      <div class="ten-head">C 출력 매개변수는 FFI 래퍼 안에서 반드시 반환 타입으로 닫아야 한다</div>
+      <p style="margin:0;">FFI 래퍼 작성자는 C 함수의 원시 포인터 출력 매개변수를 상위 Rust 모듈에 그대로 노출해서는 안 된다. 래퍼 함수 경계 안에서 튜플, <code>Option</code>, <code>Result</code> 반환으로 반드시 변환해야 한다.</p>
+    </div>
+  </div>
+  <div class="ten-item">
+    <div class="ten-num">10</div>
+    <div>
+      <div class="ten-head">타깃 운영체제 실행 검증과 동시성 스트레스 테스트 없이 배포해서는 안 된다</div>
+      <p style="margin:0;">릴리스 담당자는 개발 머신 빌드나 로컬 통합 테스트 통과만으로 운영 배포를 확정해서는 안 된다. 타깃 운영체제 실행과 동시성 상한 스트레스 테스트를 반드시 통과해야 한다.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
